@@ -1,0 +1,17 @@
+version: '3.8'
+services:
+  frigate:
+    container_name: frigate
+    privileged: true 
+    restart: unless-stopped
+    image: ghcr.io/blakeblackshear/frigate:stable 
+    shm_size: "1024mb" 
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /mnt/surveillance/frigate/config:/config 
+      - /mnt/surveillance/frigate/storage:/media/frigate 
+    ports:
+      - "8971:8971" # Frigate web UI
+      - "8554:8554" # RTSP streams
+      - "8555:8555/tcp" # WebRTC
+      - "8555:8555/udp" # WebRTC

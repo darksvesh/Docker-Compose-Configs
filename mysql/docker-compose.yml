@@ -1,0 +1,22 @@
+version: '3.1'
+services:
+  db:
+    image: mariadb:10.11 # Or use mysql:latest for MySQL
+    restart: always
+    ports:
+      - 3306:3306 
+    environment:
+      MYSQL_ROOT_PASSWORD: 4a302dd9572841a5f128d10280155aa2 # Replace with a strong password
+    volumes:
+      - /mnt/docker/mysql/data:/var/lib/mysql # Optional: Persist database data on the host
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest # Using the official phpmyadmin image
+    restart: always
+    ports:
+      - 8080:80 # Maps host port 8080 to container port 80
+    environment:
+      PMA_HOST: db # Link phpMyAdmin to the 'db' service
+      MYSQL_ROOT_PASSWORD: 4a302dd9572841a5f128d10280155aa2 # Same as db service
+      PMA_ARBITRARY: 1 # Optional: Allows connecting to arbitrary database servers
+    depends_on:
+      - db # Ensures 'db' service starts before phpMyAdmin
